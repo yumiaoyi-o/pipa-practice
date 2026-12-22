@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const snapshot=['./sheet-v2.bin','./performance-v2.bin'];
+const snapshot=['./sheet-v3.bin','./performance-v2.bin'];
 const vault="pipa-practice-cipher-2";
 const saveJobs=[];
 const responseFor=async file=>{
