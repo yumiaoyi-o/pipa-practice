@@ -119,7 +119,7 @@ button,#sheet,#stage{-webkit-tap-highlight-color:transparent;touch-action:manipu
 #pdf:hover{color:var(--cinn)}
 #sheet img{aspect-ratio:549/235}
 #range{top:7.8%;bottom:1.5%;border-top:0;box-shadow:inset 0 -3px 0 #68968a}
-#cursor{top:13.5%;bottom:12%;width:2.1%;transform:translateX(-50%);border-top-width:2px;background:#efb07c76}
+#cursor{top:10.2%;bottom:1%;width:2.1%;transform:translateX(-50%);border-top:0;box-shadow:inset 0 -2px 0 #af4a29;background:#efb07c60}
 #read small{white-space:nowrap}
 #read strong{min-width:2em}
 #read b{white-space:nowrap}
@@ -191,4 +191,4 @@ button,#sheet,#stage{-webkit-tap-highlight-color:transparent;touch-action:manipu
 #catalog .cap{z-index:1}
 @media(max-width:735px){#stage{height:clamp(145px,28dvh,310px)}.how{padding-top:5px;margin-top:7px}.navigator{padding-top:7px}#jumps{margin-top:6px}}
 
-#range{top:10.8%;bottom:1%;box-shadow:inset 0 2px 0 #68968a}
+#range{top:10.2%;bottom:1%;box-shadow:inset 0 2px 0 #68968a}

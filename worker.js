@@ -1,7 +1,7 @@
 "use strict";
-const shell='pipa-practice-shell-3';
+const shell='pipa-practice-shell-4';
 const base=self.registration.scope;
-const urls=['./','./index.html','./layout-v3.css','./practice-v3.js','./icon.svg'].map(a=>new URL(a,base).href);
+const urls=['./','./index.html','./layout-v4.css','./practice-v4.js','./icon.svg'].map(a=>new URL(a,base).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell);
  await cache.addAll(urls.map(url=>new Request(url,{cache:'reload',credentials:'omit',referrerPolicy:'no-referrer'})));
@@ -11,6 +11,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim();
  await caches.delete('pipa-practice-shell-1');
  await caches.delete('pipa-practice-shell-2full');
+ await caches.delete('pipa-practice-shell-3');
 })()));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
