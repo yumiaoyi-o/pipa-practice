@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -9,7 +10,9 @@
 <meta name="theme-color" content="#f6f5f0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="stylesheet" href="./layout.css">
+<link rel="stylesheet" href="./layout-v2.css">
+</head>
+<body>
 <section id="entry">
 <div class="welcome">
 <img width="58" height="58" alt="" src="./icon.svg">
@@ -21,13 +24,14 @@
 </div>
 </section>
 <main hidden id="practice">
-<header><h1 id="title"></h1><strong>琵琶跟练</strong><small id="span"></small></header>
+<header><h1 id="title"></h1><strong>琵琶跟练</strong><small id="span"></small><a id="pdf" target="_blank" rel="noreferrer noopener">打开全谱 ↗</a></header>
 <div class="board">
 <aside id="stage" aria-label="点画面播放或暂停"><video id="film" playsinline webkit-playsinline preload="auto" aria-label="老师演奏示范"></video><button id="full" title="全屏查看演奏" aria-label="全屏查看演奏"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></aside>
 <article>
 <div class="locus"><h2><span id="bar"></span><span id="pass">第一遍</span></h2><div id="read"><b id="hand"></b><strong id="tone"></strong><small id="bass"></small></div></div>
-<div id="sheet" title="点击谱面定位到这一音"><img id="score" alt="示范段五线谱，标有固定调唱名与琵琶指法" draggable="false"><div id="range"></div><div id="cursor"></div></div>
-<div class="timeline"><span id="elapsed">0:00.0</span><input id="slider" type="range" min="0" max="106.87" step=".01" aria-label="视频进度"><span id="total">0:00.0</span></div>
+<div id="sheet" title="点击谱面定位到这一音"><img id="score" alt="全曲五线谱，标有固定调唱名与琵琶指法" draggable="false"><div id="range"></div><div id="cursor"></div></div>
+<div id="lineinfo"></div>
+<div class="timeline"><span id="elapsed">0:00.0</span><input id="slider" type="range" min="0" max="271" step=".01" aria-label="视频进度"><span id="total">0:00.0</span></div>
 <div class="actions">
 <button id="play" disabled>▶　播放</button>
 <button id="prev">上一节</button><button id="next">下一节</button>
@@ -35,11 +39,15 @@
 <div class="speed" aria-label="播放速度"><button data-rate=".5">0.5×</button><button data-rate=".75">0.75×</button><button class="on" data-rate="1">1×</button></div>
 </div>
 <div id="err" role="alert"></div>
-<div id="lineinfo"></div>
-<nav id="jumps" inert aria-label="按演奏顺序选小节"></nav>
-<div class="how"><span>点谱跳到对应音，点画面播放或暂停。</span><span id="available"></span></div>
+<div class="navigator">
+<div class="phrase"><label for="choose">选段</label><select id="choose" aria-label="按演奏顺序选段"></select><button id="phraseLoop" aria-pressed="false">整段循环</button><button id="all" aria-expanded="false" aria-controls="catalog">全曲目录</button></div>
+<nav id="jumps" aria-label="本段小节" class="line"></nav>
+</div>
+<dialog id="catalog" aria-label="全曲演奏顺序"><div class="cap"><h2>全曲演奏顺序</h2><button id="close" aria-label="关闭目录">关 闭</button></div><div id="route"></div></dialog>
+<div class="how"><span>点谱定位到音，点画面播放或暂停。</span><span id="available"></span></div>
 </article>
 </div>
 </main>
-<script src="./practice.js" defer></script>
+<script src="./practice-v2.js" defer></script>
+</body>
 </html>
