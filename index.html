@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>琵琶跟练</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f6f5f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./layout.css">
+<section id="entry">
+<div class="welcome">
+<img width="58" height="58" alt="" src="./icon.svg">
+<h1>琵琶跟练</h1>
+<p id="notice" role="status">请用平板相机扫描专属二维码，打开跟练页。</p>
+<p id="details">如果已经收藏了跟练链接，请打开完整的书签。</p>
+<button id="again" hidden>重新加载</button>
+<noscript>请打开浏览器的 JavaScript 功能。</noscript>
+</div>
+</section>
+<main hidden id="practice">
+<header><h1 id="title"></h1><strong>琵琶跟练</strong><small id="span"></small></header>
+<div class="board">
+<aside id="stage" aria-label="点画面播放或暂停"><video id="film" playsinline webkit-playsinline preload="auto" aria-label="老师演奏示范"></video><button id="full" title="全屏查看演奏" aria-label="全屏查看演奏"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></aside>
+<article>
+<div class="locus"><h2><span id="bar"></span><span id="pass">第一遍</span></h2><div id="read"><b id="hand"></b><strong id="tone"></strong><small id="bass"></small></div></div>
+<div id="sheet" title="点击谱面定位到这一音"><img id="score" alt="示范段五线谱，标有固定调唱名与琵琶指法" draggable="false"><div id="range"></div><div id="cursor"></div></div>
+<div class="timeline"><span id="elapsed">0:00.0</span><input id="slider" type="range" min="0" max="106.87" step=".01" aria-label="视频进度"><span id="total">0:00.0</span></div>
+<div class="actions">
+<button id="play" disabled>▶　播放</button>
+<button id="prev">上一节</button><button id="next">下一节</button>
+<button id="loop" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 9V7q0-3 3-3h10l-3-3m3 3-3 3M17 11v2q0 3-3 3H4l3-3m-3 3 3 3"/></svg> 单节循环</button>
+<div class="speed" aria-label="播放速度"><button data-rate=".5">0.5×</button><button data-rate=".75">0.75×</button><button class="on" data-rate="1">1×</button></div>
+</div>
+<div id="err" role="alert"></div>
+<div id="lineinfo"></div>
+<nav id="jumps" inert aria-label="按演奏顺序选小节"></nav>
+<div class="how"><span>点谱跳到对应音，点画面播放或暂停。</span><span id="available"></span></div>
+</article>
+</div>
+</main>
+<script src="./practice.js" defer></script>
+</html>
