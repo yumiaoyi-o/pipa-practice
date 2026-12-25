@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f6f5f0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="stylesheet" href="./layout-v4.css">
+<link rel="stylesheet" href="./layout-v5.css">
 </head>
 <body>
 <section id="entry">
@@ -39,8 +39,15 @@
 <div class="speed" aria-label="播放速度"><button data-rate=".5">0.5×</button><button data-rate=".75">0.75×</button><button class="on" data-rate="1">1×</button></div>
 </div>
 <div id="err" role="alert"></div>
+<div class="metro">
+<button id="met" aria-pressed="false">节拍器</button>
+<select id="sync" aria-label="节拍模式"><option value="video">跟随示范</option><option value="free">独立练习</option></select>
+<span id="pulse" aria-hidden="true"><i></i><i></i></span>
+<span id="tip">2/4 拍 · 随播放启停</span>
+<div id="tempo" hidden><button id="slower" aria-label="减慢一拍">−</button><input type="range" min="20" max="200" value="60" id="bpm" aria-label="每分钟拍数"><button id="faster" aria-label="加快一拍">+</button><output for="bpm" id="speedText">60 BPM</output></div>
+</div>
 <div class="navigator">
-<div class="phrase"><label for="choose">选段</label><select id="choose" aria-label="按演奏顺序选段"></select><button id="phraseLoop" aria-pressed="false">整段循环</button><button id="all" aria-expanded="false" aria-controls="catalog">全曲目录</button></div>
+<div class="phrase"><button id="backGroup">上一段</button><select id="choose" aria-label="按演奏顺序选段"></select><button id="nextGroup">下一段</button><button id="phraseLoop" aria-pressed="false">整段循环</button><button id="all" aria-expanded="false" aria-controls="catalog">全曲目录</button></div>
 <nav id="jumps" aria-label="本段小节" class="line"></nav>
 </div>
 <dialog id="catalog" aria-label="全曲演奏顺序"><div class="cap"><h2>全曲演奏顺序</h2><button id="close" aria-label="关闭目录">关 闭</button></div><div id="route"></div></dialog>
@@ -48,6 +55,6 @@
 </article>
 </div>
 </main>
-<script src="./practice-v4.js" defer></script>
+<script src="./practice-v5.js" defer></script>
 </body>
 </html>
